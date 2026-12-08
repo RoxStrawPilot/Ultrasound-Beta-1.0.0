@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Ultrasound",
+  "version": "1.0.0",
+  "description": "Flags phishing signs in Gmail, blocks risky links. Nothing leaves your browser. All code written by Claude, an AI made by Anthropic.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "brands.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
